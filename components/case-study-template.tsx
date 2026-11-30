@@ -51,10 +51,6 @@ function CaseStudyFigureGrid({ figures }: CaseStudyFigureGridProps) {
 export function CaseStudyTemplate({ caseStudy }: CaseStudyTemplateProps) {
   return (
     <main className="portfolio-shell case-study-shell">
-      <header className="site-bar case-study-site-bar">
-        <p className="case-study-bar-label">Project notes · 01</p>
-      </header>
-
       <div className="case-study-stage">
         <article
           className={`case-study-content${caseStudy.overviewAsLeadCaption ? ' case-study-poster-layout' : ''}`}

@@ -76,9 +76,19 @@ const categories: Category[] = [
 export function PortfolioHome() {
   const overlapClipId = useId()
   const [activeCategory, setActiveCategory] = useState<Category | null>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
   const homeHeadingRef = useRef<HTMLHeadingElement>(null)
   const panelHeadingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    function showProjects() {
+      setActiveCategory(null)
+      window.requestAnimationFrame(() => {
+        document.getElementById('projects')?.scrollIntoView()
+      })
+    }
+    window.addEventListener('portfolio-projects', showProjects)
+    return () => window.removeEventListener('portfolio-projects', showProjects)
+  }, [])
 
   useEffect(() => {
     if (activeCategory) panelHeadingRef.current?.focus({ preventScroll: true })
@@ -100,12 +110,10 @@ export function PortfolioHome() {
 
   function openCategory(category: Category) {
     window.scrollTo(0, 0)
-    setMenuOpen(false)
     setActiveCategory(category)
   }
 
   function closeCategory() {
-    setMenuOpen(false)
     setActiveCategory(null)
     window.scrollTo(0, 0)
     window.requestAnimationFrame(() => homeHeadingRef.current?.focus({ preventScroll: true }))
@@ -113,34 +121,6 @@ export function PortfolioHome() {
 
   return (
     <main className="portfolio-shell">
-      <header className="site-bar">
-        <div className="site-menu-wrap">
-          <button
-            className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
-            type="button"
-            aria-label={menuOpen ? 'Close category menu' : 'Open category menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span />
-            <span />
-          </button>
-          {menuOpen && (
-            <nav className="quick-menu" aria-label="Portfolio categories">
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => openCategory(category)}
-                >
-                  {category.title}
-                </button>
-              ))}
-            </nav>
-          )}
-        </div>
-      </header>
-
       <div className="portfolio-stage">
         <section
           className="home-surface"
@@ -191,7 +171,7 @@ export function PortfolioHome() {
               </div>
             </section>
 
-            <nav className="category-list" aria-label="Explore portfolio categories">
+            <nav id="projects" className="category-list" aria-label="Explore portfolio categories">
               {categories.map((category) => (
                 <button
                   className="category-teaser"
