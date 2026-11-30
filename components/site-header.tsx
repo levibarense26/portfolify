@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 export function SiteHeader() {
   const pathname = usePathname()
   const links = [
-    { href: '/#projects', label: 'Projects', active: pathname === '/' || pathname.startsWith('/case-studies/') },
+    { href: '/', label: 'Projects', active: pathname === '/' || pathname.startsWith('/case-studies/') },
     { href: '/about', label: 'About', active: pathname === '/about' },
     { href: '/skills-experience', label: 'Skills & Experience', active: pathname === '/skills-experience' },
   ]
@@ -20,11 +20,15 @@ export function SiteHeader() {
             key={link.href}
             href={link.href}
             aria-current={link.active ? 'page' : undefined}
-            onClick={link.href === '/#projects' ? () => window.dispatchEvent(new Event('portfolio-projects')) : undefined}
+            onClick={link.href === '/' ? () => window.dispatchEvent(new Event('portfolio-projects')) : undefined}
           >
             {link.label}
           </Link>
         ))}
+        <span className="contact-nav">
+          <span aria-hidden="true">|</span>
+          <a href="mailto:levi@barense.com">Contact</a>
+        </span>
       </nav>
     </header>
   )

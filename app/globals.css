@@ -170,6 +170,7 @@
   --portfolio-copy: #696c66;
   --portfolio-green: #45AE48;
   --portfolio-line: rgba(114, 115, 109, 0.35);
+  --portfolio-gutter: clamp(24px, 6vw, 80px);
 }
 
 html {
@@ -203,7 +204,7 @@ button:focus-visible {
   width: min(100%, 1280px);
   min-height: calc(100svh - 96px);
   margin: 0 auto;
-  padding: 0 28px 20px;
+  padding: 0 var(--portfolio-gutter) 20px;
   background: transparent;
   color: var(--portfolio-title);
 }
@@ -294,7 +295,7 @@ button:focus-visible {
   width: min(100%, 1440px);
   min-height: inherit;
   margin: 0 auto;
-  padding: 70px 5.4vw 74px;
+  padding: 70px 0 74px;
 }
 
 .intro-section {
@@ -327,13 +328,14 @@ button:focus-visible {
   color: #666962;
 }
 
-.intro-copy h1 {
-  margin: 0;
+.intro-copy h1,
+.portfolio-name {
+  margin: 0 0 80px;
   color: var(--portfolio-title);
   font-family: 'Source Serif Pro', Georgia, serif;
   font-size: clamp(76px, 8.8vw, 126px);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: em;
   line-height: 0.98;
 }
 
@@ -351,7 +353,7 @@ button:focus-visible {
   color: var(--portfolio-copy);
   font-size: clamp(20px, 2.25vw, 32px);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.25em;
   line-height: 1.36;
 }
 
@@ -480,7 +482,7 @@ button:focus-visible {
   width: min(100%, 1440px);
   min-height: 100%;
   margin: 0 auto;
-  padding: 100px 5.4vw 90px;
+  padding: 100px 0 90px;
 }
 
 .panel-index {
@@ -581,7 +583,7 @@ button:focus-visible {
 
 .site-footer {
   min-height: 58px;
-  padding: 0 4px;
+  padding: 0;
   color: #696c66;
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -613,7 +615,7 @@ button:focus-visible {
 
 @media (max-width: 760px) {
   .portfolio-shell {
-    padding: 0 14px 12px;
+    padding: 0 var(--portfolio-gutter) 12px;
   }
 
   .site-bar {
@@ -627,7 +629,7 @@ button:focus-visible {
   }
 
   .home-content {
-    padding: 34px 22px 50px;
+    padding: 34px 0 50px;
   }
 
   .home-surface {
@@ -647,7 +649,8 @@ button:focus-visible {
     font-size: 10px;
   }
 
-  .intro-copy h1 {
+  .intro-copy h1,
+  .portfolio-name {
     font-size: clamp(66px, 15vw, 92px);
   }
 
@@ -704,7 +707,7 @@ button:focus-visible {
     align-content: start;
     gap: 48px;
     min-height: auto;
-    padding: 52px 24px 60px;
+    padding: 52px 0 60px;
   }
 
   .panel-index {
@@ -857,7 +860,7 @@ button:focus-visible {
 .case-study-content {
   width: min(100%, 1440px);
   margin: 0 auto;
-  padding: clamp(52px, 7vw, 100px) 5.4vw 112px;
+  padding: clamp(52px, 7vw, 100px) 0 112px;
 }
 
 .case-study-hero {
@@ -1082,7 +1085,7 @@ button:focus-visible {
 
 @media (max-width: 760px) {
   .case-study-content {
-    padding: 44px 22px 72px;
+    padding: 44px 0 72px;
   }
 
   .case-study-site-bar {
@@ -1168,7 +1171,7 @@ button:focus-visible {
   width: min(100%, 1280px);
   min-height: 96px;
   margin: 0 auto;
-  padding: 20px 28px;
+  padding: 20px var(--portfolio-gutter);
   border-bottom: 1px solid var(--portfolio-line);
 }
 
@@ -1184,12 +1187,20 @@ button:focus-visible {
 
 .portfolio-header nav {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 24px;
 }
 
 .portfolio-header nav a {
   padding: 8px 0;
+}
+
+.contact-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
 }
 
 .portfolio-header a:hover,
@@ -1208,11 +1219,39 @@ button:focus-visible {
 }
 
 .information-page {
-  padding: 64px clamp(24px, 6vw, 80px) 96px;
+  padding: 70px var(--portfolio-gutter) 96px;
 }
 
-.information-page h1 {
-  margin: 0 0 32px;
+.page-identity {
+  position: relative;
+  display: flow-root;
+}
+
+.page-identity .portfolio-name {
+  position: relative;
+  z-index: 1;
+}
+
+.about-page-copy > .information-intro:first-child,
+.skills-page-layout .skills-grid > section:first-child > .information-intro,
+.skills-page-sidebar > .tools-skills > .information-intro {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .information-page {
+    padding-top: 34px;
+  }
+
+  .page-identity {
+    padding-top: 285px;
+  }
+}
+
+.information-page-title {
+  margin: 48px 0 32px;
+  font-family: 'Source Serif Pro', Georgia, serif;
+  font-weight: 700;
   font-size: clamp(42px, 6vw, 72px);
   line-height: 1.1;
 }
@@ -1263,12 +1302,16 @@ button:focus-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
-    padding: 20px 24px;
+    padding: 20px var(--portfolio-gutter);
   }
 
   .portfolio-header nav {
     gap: 16px;
     font-size: 14px;
+  }
+
+  .contact-nav {
+    gap: 16px;
   }
 
   .experience-list {

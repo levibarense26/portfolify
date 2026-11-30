@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BackToPortfolio } from '@/components/back-to-portfolio'
+import { OverlapCircles } from '@/components/overlap-circles'
 
 type ProjectPlaceholder = {
   title: string
@@ -53,7 +54,7 @@ const categories: Category[] = [
   // },
   {
     id: 'systems-analysis',
-    title: 'Systems Analysis',
+    title: 'Systems Thinking',
     description:
       'Systems are what run our world. Understanding them and what makes them inefficient is key to changing them.',
     projects: [rebarProject, diningHallProject],
@@ -74,7 +75,6 @@ const categories: Category[] = [
 ]
 
 export function PortfolioHome() {
-  const overlapClipId = useId()
   const [activeCategory, setActiveCategory] = useState<Category | null>(null)
   const homeHeadingRef = useRef<HTMLHeadingElement>(null)
   const panelHeadingRef = useRef<HTMLHeadingElement>(null)
@@ -83,7 +83,7 @@ export function PortfolioHome() {
     function showProjects() {
       setActiveCategory(null)
       window.requestAnimationFrame(() => {
-        document.getElementById('projects')?.scrollIntoView()
+        window.scrollTo({ top: 0, behavior: 'instant' })
       })
     }
     window.addEventListener('portfolio-projects', showProjects)
@@ -130,27 +130,7 @@ export function PortfolioHome() {
         >
           <div className="home-content">
             <section className="intro-section" aria-labelledby="home-heading">
-              <svg
-                className="overlap-rings"
-                viewBox="0 0 100 100"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <defs>
-                  <clipPath id={overlapClipId}>
-                    <circle cx="24" cy="24" r="23.4" />
-                  </clipPath>
-                </defs>
-                <circle
-                  cx="32"
-                  cy="44"
-                  r="23.4"
-                  fill="var(--portfolio-green)"
-                  clipPath={`url(#${overlapClipId})`}
-                />
-                <circle className="ring" cx="24" cy="24" r="23.4" />
-                <circle className="ring" cx="32" cy="44" r="23.4" />
-              </svg>
+              <OverlapCircles />
 
               <div className="intro-copy">
                 <h1 id="home-heading" ref={homeHeadingRef} tabIndex={-1}>

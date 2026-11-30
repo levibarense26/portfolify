@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { OverlapCircles } from '@/components/overlap-circles'
 
 export const metadata: Metadata = { title: 'About | Levi Barense' }
 
 export default function AboutPage() {
   return (
     <main className="portfolio-shell information-page about-page">
-      <h1>About</h1>
+      <div className="page-identity">
+        <OverlapCircles />
+        <h1 className="portfolio-name">Levi<br />Barense</h1>
+      </div>
       <div className="about-page-layout">
         <div className="about-page-copy">
           <p className="information-intro">Finding the overlap between different systemic problems.</p>

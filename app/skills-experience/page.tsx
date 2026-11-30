@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { OverlapCircles } from '@/components/overlap-circles'
 
 export const metadata: Metadata = { title: 'Skills & Experience | Levi Barense' }
 
@@ -97,15 +98,16 @@ const leadershipSkills: { name: string; examples: LeadershipExample[] }[] = [
 
 // Placeholder ratings on a five-box scale. Replace with your own assessments.
 const tools = [
-  { name: 'Figma', rating: 4 },
+  { name: 'Figma', rating: 5 },
   { name: 'Adobe Photoshop', rating: 3 },
-  { name: 'Adobe Illustrator', rating: 3 },
+  { name: 'Adobe Illustrator', rating: 4 },
   { name: 'Prototyping', rating: 4 },
-  { name: 'Python · Intermediate', rating: 3 },
-  { name: 'Qualtrics', rating: 3 },
-  { name: 'ATLAS.ti', rating: 3 },
-  { name: 'Miro', rating: 4 },
-  { name: 'Felt', rating: 4 },
+  { name: 'Qualtrics', rating: 4 },
+  { name: 'ATLAS.ti', rating: 4 },
+  { name: 'Miro', rating: 5 },
+  { name: 'Felt', rating: 3 },
+  { name: 'Python: Plotly, Numpy, Pandas', rating: 2 },
+  { name: 'CSS/HTML', rating: 2 },
 ]
 
 const experience = [
@@ -133,7 +135,10 @@ const experience = [
 export default function SkillsExperiencePage() {
   return (
     <main className="portfolio-shell information-page skills-page">
-      <h1>Skills &amp; Experience</h1>
+      <div className="page-identity">
+        <OverlapCircles />
+        <h1 className="portfolio-name">Levi<br />Barense</h1>
+      </div>
       <div className="skills-page-layout">
         <div className="skills-page-copy">
           <div className="skills-grid">
@@ -207,7 +212,7 @@ export default function SkillsExperiencePage() {
         <div className="skills-page-sidebar">
           <section className="tools-skills" aria-labelledby="tools-heading">
             <h2 id="tools-heading" className="information-intro">Tools &amp; Methods</h2>
-            <p className="skills-note" id="proficiency-note">Placeholder ratings</p>
+
             <ul className="skill-list">
               {tools.map((tool) => (
                 <li key={tool.name}>
