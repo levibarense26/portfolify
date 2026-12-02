@@ -53,8 +53,8 @@ const categories: Category[] = [
   //   projects: placeholderProjects,
   // },
   {
-    id: 'systems-analysis',
-    title: 'Systems Thinking',
+    id: 'strategic-design',
+    title: 'Strategic Design',
     description:
       'Systems are what run our world. Understanding them and what makes them inefficient is key to changing them.',
     projects: [rebarProject, diningHallProject],

@@ -8,14 +8,15 @@ type CaseStudyTemplateProps = {
 
 type CaseStudyFigureGridProps = {
   figures: CaseStudyFigure[]
+  layout?: CaseStudyContent['figureLayout']
 }
 
-function CaseStudyFigureGrid({ figures }: CaseStudyFigureGridProps) {
+function CaseStudyFigureGrid({ figures, layout }: CaseStudyFigureGridProps) {
   return (
-    <div className="case-study-figure-grid">
+    <div className={`case-study-figure-grid${layout ? ' case-study-research-stack' : ''}`}>
       {figures.map((figure, index) => (
         <figure
-          className={`case-study-figure case-study-figure-${index + 1}`}
+          className={`case-study-figure case-study-figure-${index + 1}${figure.fullWidth ? ' case-study-figure-wide' : ''}`}
           key={figure.number}
         >
           <div
@@ -72,6 +73,23 @@ export function CaseStudyTemplate({ caseStudy }: CaseStudyTemplateProps) {
                   </li>
                 ) : null}
               </ul>
+              <section className="case-study-summary" aria-label="Key insights and my role">
+                <h2>Key Insights</h2>
+                <div className="case-study-key-insights">
+                  {(caseStudy.keyInsights ?? ['Add the first key insight.', 'Add the second key insight.']).map((insight, index) => (
+                    <div className="case-study-insight-box" key={index}>
+                      <p>{insight}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="case-study-role-box">
+                  <strong>{caseStudy.role?.[0] ?? 'Role'}</strong>
+                  <p>{caseStudy.role?.[1] ?? 'Add a one-line description of your role.'}</p>
+                </div>
+                {caseStudy.recognition ? (
+                  <p className="case-study-recognition">{caseStudy.recognition}</p>
+                ) : null}
+              </section>
               {caseStudy.overviewAsLeadCaption ? null : (
                 <p className="case-study-overview">{caseStudy.overview}</p>
               )}
@@ -90,26 +108,37 @@ export function CaseStudyTemplate({ caseStudy }: CaseStudyTemplateProps) {
                     {caseStudy.galleryTitle ?? 'Selected frames'}
                   </h2>
                 </div>
-                <p className="case-study-gallery-note">
-                  {caseStudy.galleryNote ??
-                    'Add project images and update each caption as the story takes shape.'}
-                </p>
               </div>
             )}
-            <CaseStudyFigureGrid figures={caseStudy.figures} />
+            <CaseStudyFigureGrid figures={caseStudy.figures} layout={caseStudy.figureLayout} />
           </section>
+
+          {caseStudy.archetypes?.length ? (
+            <section className="case-study-gallery" aria-label="AV archetypes">
+              <figure className="case-study-archetypes">
+                <div className="case-study-archetype-row">
+                  {caseStudy.archetypes.map((figure) => (
+                    <div className="case-study-image-frame" key={figure.number} style={{ aspectRatio: figure.aspectRatio }}>
+                      {figure.imageSrc ? (
+                        <Image className="case-study-image" src={figure.imageSrc} alt={figure.imageAlt} fill sizes="(max-width: 760px) 85vw, 30vw" />
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+                <figcaption>{caseStudy.archetypesCaption}</figcaption>
+              </figure>
+            </section>
+          ) : null}
 
           {caseStudy.insights?.length ? (
             <section
               className="case-study-gallery case-study-insights"
-              aria-labelledby="case-study-insights-title"
+              aria-label="Research insights"
             >
-              <div className="case-study-gallery-heading">
-                <div className="case-study-section-heading">
-                  <h2 id="case-study-insights-title">Insights</h2>
-                </div>
-              </div>
               <CaseStudyFigureGrid figures={caseStudy.insights} />
+              {caseStudy.insightsCaption ? (
+                <p className="case-study-shared-caption">{caseStudy.insightsCaption}</p>
+              ) : null}
             </section>
           ) : null}
 

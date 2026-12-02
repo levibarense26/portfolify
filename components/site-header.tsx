@@ -13,7 +13,12 @@ export function SiteHeader() {
 
   return (
     <header className="portfolio-header">
-      <Link className="portfolio-brand" href="/">Levi Barense</Link>
+      <div className="portfolio-identity-links">
+        <Link className="portfolio-brand" href="/">Levi Barense</Link>
+        <span aria-hidden="true">|</span>
+        <a href="https://drive.google.com/file/d/175rD8HNKaZ_zV-nFbyrx2InVhpro5agc/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="https://www.linkedin.com/in/levi-barense/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
       <nav aria-label="Main navigation">
         {links.map((link) => (
           <Link

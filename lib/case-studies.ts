@@ -1,9 +1,12 @@
+import { Construction } from "lucide-react"
+
 export type CaseStudyFigure = {
   number: string
   imageAlt: string
   caption?: string
   imageSrc?: string
   aspectRatio?: string
+  fullWidth?: boolean
 }
 
 export type CaseStudyContent = {
@@ -12,6 +15,10 @@ export type CaseStudyContent = {
   teammates: string[]
   course: string
   professor?: string
+  keyInsights?: [string, string]
+  role?: [title: string, description: string]
+  recognition?: string
+  figureLayout?: 'research-stack'
   overview: string
   shortDescription?: string
   projectType?: string
@@ -19,6 +26,9 @@ export type CaseStudyContent = {
   galleryNote?: string
   overviewAsLeadCaption?: boolean
   figures: CaseStudyFigure[]
+  archetypes?: CaseStudyFigure[]
+  archetypesCaption?: string
+  insightsCaption?: string
   insights?: CaseStudyFigure[]
 }
 
@@ -32,6 +42,8 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     category: 'Design Research',
     teammates: ['Levi Barense'],
     course: 'UT 230',
+    role: ["Independent Project", "I decided the scope of research, executed data collection, found insights in data, and visualized insights."],
+    keyInsights: ["When creating a dataset it is important to consider the greater context of the dataset. I had to refocus my research after an initial round of data collection without clear goals.", "Colors are key. It is important for colors to be cohesive across variables, and they can be used to bring certain points out in the display of data."],
     professor: 'Wonyoung So',
     overview: annArborOverview,
     galleryTitle: 'Final Poster',
@@ -78,6 +90,8 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
   'project-title-coming-soon': {
     title: 'Project title coming soon',
+    keyInsights: ['Add the first key insight.', 'Add the second key insight.'],
+    role: ["Role", "Add a one-line description of your role."],
     category: 'Project category',
     teammates: ['Levi Barense', 'Teammate name'],
     course: 'Class name',
@@ -105,10 +119,13 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   'rebar-construction-communication': {
     title: 'Rebar',
     category: 'Business + Tech Innovation',
-    teammates: [],
-    course: 'Business+Tech Innovation Jam',
+    teammates: ['Levi Barense','Swasti Hiremani', 'Jonah Riddle', 'Quinn Mittlestat', 'Kyra Kendall'],
+    keyInsights: [
+      "Construction companies have little incentive to produce desirable outcomes for neighbors. Our group pivoted from selling to contractors to developers to circumvent their varied incentives.",  "Transparency is key in construction. Residents understand delays but can’t understand them if there is no communication on delays and their causes.",],
+    role: ["Business Analyst", "Led the business strategy, researched market conditions, and mapped the solution."],
+      course: 'Business+Tech Innovation Jam',
     overview:
-      'This team project was completed for a Business+Tech Innovation Jam through the Ross School of Business. Competitors are first asked to identify a real problem which entrepreneurship could contribute to solving. Inspired by one of our teammate’s struggles with nearby construction noise, we aimed to create a platform which would enable contractors to inform residents that are affected by construction side effects.',
+      'This team project was completed for a Business+Tech Innovation Jam through the Ross School of Business. Competitors are first asked to identify a real problem that entrepreneurship could contribute to solving. Inspired by one of our teammate’s struggles with nearby construction noise, we aimed to create a platform which would enable contractors to inform residents that are affected by construction side effects.',
     shortDescription:
       'A mock startup developed to fill a gap in communication between contractors and nearby residents in the current construction system. Our team identified a problem, ideated upon solutions, and created wireframes for a potential product intervention.',
     galleryTitle: 'Project Details',
@@ -182,13 +199,17 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
   },
   'codesign-with-youth-in-av-development': {
+    recognition: "Selected for publication and presentation at the 2026 Industrial Designer Society of America's International Design Conference in Pasadena, CA.",
+    figureLayout: 'research-stack',
     title: 'Codesign with Youth in AV Development',
     category: 'Design research',
+    keyInsights: ["Codesign enabled interviews allowed for interviewees to reveal ideas that wouldn’t have been seen in a traditional interview." , "In research of novel concepts and future casting, it is important to create  a  baseline of understanding for the varied experience of interviewees."],
+    role: ["Design Leader", "Led the design of interviews, facilitated ideation of insights and design concepts, synchronized disparate  ideas, and led the writing of a research paper."],
     teammates: ['Levi Barense', 'Amy Boeving', 'Swasti Hiremani', 'Jonah Riddle'],
     course: 'UT 210 Listening: Design Ethnography',
       professor: 'Dr. Sheng Hung Lee',
     overview:
-      'In one of two research-based studios that served as introductions to the design component of the Urban Technology degree, our team worked with General Motors to explore how people might use autonomous vehicles (AVs) in the future. We used grounded theory and design ethnography methods to develop findings with our participants. During the semester, our team submitted an abstract to IDSA’s International Design Conference, and our submission was accepted. Once we finished our research, we wrote a research paper that developed insights into design research, codesign, and the social implications of AVs.',
+      'In one of two research-based studios that served as introductions to the design component of the Urban Technology degree, our team worked with General Motors to explore how people might use autonomous vehicles (AVs) in the future. We used grounded theory and design ethnography methods to develop findings with our participants. During the semester, our team submitted an abstract to IDSA’s International Design Conference, and our submission was accepted. Once we finished our research, we wrote a research paper that developed insights into design research, codesign, and the social implications of AVs,',
     shortDescription:
       'Tasked with exploring ‘the Future Autonomous Experience’ with the support of GM, our team used design ethnography and codesign to explore how autonomous vehicles might affect how adolescents develop their independence.',
     projectType: 'interviewing, design research, and codesign',
@@ -223,6 +244,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       },
       {
         number: '03',
+        fullWidth: true,
         imageSrc:
           'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-tiQ8qfOX16Sg918mOpcPEulziQkzwG.png',
         imageAlt:
@@ -241,23 +263,44 @@ export const caseStudies: Record<string, CaseStudyContent> = {
           'Interview guides helped us have interesting conversations while still gathering information relevant to the research.',
         aspectRatio: '0.81 / 1',
       },
-    ],
-    insights: [
       {
-        number: '01',
+        number: '05',
         imageSrc:
           'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ilA1mpaRQKVT34hfcGcyb8OZ3vDYpi.png',
         imageAlt:
           'Research diagram connecting questions about adolescent autonomy and family dynamics through autonomous vehicle capabilities.',
-        caption:
-          'Our research explored how autonomous vehicle capabilities might support adolescent independence while shaping family dynamics.',
+        caption: 'Our research explored how autonomous vehicle capabilities might support adolescent independence while shaping family dynamics.',
         aspectRatio: '16 / 9',
+      },
+    ],
+    archetypesCaption: 'Created archetypes to help understand different perspectives and use cases for AVs.',
+    archetypes: [
+      { number: '01', imageSrc: '/case-studies/codesign-with-youth-in-av-development/concerned-parent.webp', imageAlt: 'Concerned Parent archetype connecting safety, awareness, and parental oversight with proposed AV controls.', aspectRatio: '3832 / 2160' },
+      { number: '02', imageSrc: '/case-studies/codesign-with-youth-in-av-development/autonomous-native.webp', imageAlt: 'Autonomous Native archetype exploring everyday utility, human control, and connected AV systems.', aspectRatio: '1169 / 657' },
+      { number: '03', imageSrc: '/case-studies/codesign-with-youth-in-av-development/freedom-rider.webp', imageAlt: 'Freedom Rider archetype highlighting driving identity, control, and autonomy through AV interface sketches.', aspectRatio: '1169 / 657' },
+    ],
+    insightsCaption: 'Created insights that revealed interviewee desires and synthesized different interview takeaways into cohesive arguments for design decisions.',
+    insights: [
+      {
+        number: '01',
+        imageSrc: '/case-studies/codesign-with-youth-in-av-development/location-monitoring-insight.webp',
+        imageAlt: 'Insight slide explaining how location monitoring in autonomous vehicles can support familial trust, with participant quotes and a code-synthesis diagram.',
+        aspectRatio: '1707 / 960',
+      },
+      {
+        number: '02',
+        imageSrc: '/case-studies/codesign-with-youth-in-av-development/driving-patterns-insight.webp',
+        imageAlt: 'Insight slide linking customized AV driving patterns, lived experience, and trust, with an interview quote and code-synthesis diagram.',
+        aspectRatio: '1710 / 960',
       },
     ],
   },
   'dining-hall-mechanics': {
     title: 'Dining Hall Mechanics',
-    category: 'Systems Analysis',
+    category: 'Strategic Design',
+    professor: 'Ron Bronson',
+    role: ["Independent project", "Conducted secondary research, conducted interviews of dining staff, researching individuals to tailor each question set to the system"],
+    keyInsights: ['The problems that regular restaurants encounter scale and M-Dining has to anticipate and deal with the shocks.',  'People are integral to a large machine that large and different motivations are clear up and down the system.'],
     teammates: ['Levi Barense'],
     course: 'UT 402 · Public Mechanics',
     overview:
@@ -275,7 +318,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         number: '01',
         imageSrc: '/case-studies/dining-hall-mechanics/key-questions.png',
         imageAlt: 'Research questions about how dining halls compare with restaurants, how dining staff coordinate, and how suppliers fit into sustainability goals.',
-        caption: 'before I began interviewing people who worked for and a around MDining, I outlined key questions that would guide my conversations.',
+        caption: 'Before I began interviewing people who worked for and around MDining, I outlined key questions that would guide my conversations.',
         aspectRatio: '1686 / 946',
       },
       {

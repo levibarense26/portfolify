@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: 'Skills & Experience | Levi Barense' 
 const researchSkills = [
   {
     name: 'Design research & insight creation',
-    description: 'Iterative research and synthesis to explore adolescent independence and family perspectives on autonomous mobility.',
-    href: '/case-studies/codesign-with-youth-in-av-development',
-    project: 'Youth AV codesign',
+    description: 'Urban observation and data visualization to understand storefront communication across four downtown Ann Arbor business areas.',
+    href: '/case-studies/making-data-in-downtown-ann-arbor',
+    project: 'Making Data',
   },
   {
     name: 'Qualitative interviewing & analysis',
@@ -106,7 +106,7 @@ const tools = [
   { name: 'ATLAS.ti', rating: 4 },
   { name: 'Miro', rating: 5 },
   { name: 'Felt', rating: 3 },
-  { name: 'Python: Plotly, Numpy, Pandas', rating: 2 },
+  { name: 'Python', detail: 'Plotly · NumPy · pandas', rating: 2 },
   { name: 'CSS/HTML', rating: 2 },
 ]
 
@@ -216,7 +216,10 @@ export default function SkillsExperiencePage() {
             <ul className="skill-list">
               {tools.map((tool) => (
                 <li key={tool.name}>
-                  <div className="skill-label">{tool.name}</div>
+                  <div className="skill-label">
+                    <span>{tool.name}</span>
+                    {tool.detail && <small className="skill-detail">{tool.detail}</small>}
+                  </div>
                   <div
                     className="skill-box-scale"
                     role="meter"
@@ -225,7 +228,6 @@ export default function SkillsExperiencePage() {
                     aria-valuemax={5}
                     aria-valuenow={tool.rating}
                     aria-valuetext={`Placeholder rating: ${tool.rating} out of 5`}
-                    aria-describedby="proficiency-note"
                   >
                     {[1, 2, 3, 4, 5].map((box) => (
                       <span key={box} className={box <= tool.rating ? 'skill-box is-filled' : 'skill-box'} aria-hidden="true" />
@@ -234,6 +236,13 @@ export default function SkillsExperiencePage() {
                 </li>
               ))}
             </ul>
+            <section className="learning-skills" aria-labelledby="learning-heading">
+              <h3 id="learning-heading">Things I’m working on</h3>
+              <ul>
+                <li><span>Rhino</span><small className="skill-detail">Grasshopper</small></li>
+                <li><span>GIS</span><small className="skill-detail">ArcGIS · QGIS</small></li>
+              </ul>
+            </section>
           </section>
           <aside className="skills-photo-gallery" aria-label="Photos from presentations and community activities">
             <Image src="/skills/photo-2.webp" alt="Presenting a cooperative onboarding proposal beside a diagram of joining the ICC." width={1200} height={900} sizes="(max-width: 1000px) 90vw, 38vw" />

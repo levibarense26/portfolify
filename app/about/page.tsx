@@ -14,6 +14,7 @@ export default function AboutPage() {
       <div className="about-page-layout">
         <div className="about-page-copy">
           <p className="information-intro">Finding the overlap between different systemic problems.</p>
+          <p>I am a <strong>Junior</strong> at the <strong>University of Michigan</strong> Studying <strong>urban technology</strong>, with a minor in <strong>Community Action &amp; Social Change</strong>, intending to pursue an accelerated <strong>Masters in Social Work</strong> Degree. With keen interests in the social implications of technology in cities, communities, and change movement, my studies have focused in digital and technology studies. I am passionate about increasing equitable access to the outdoors, food, and public services. In my career, <strong>I hope to contribute to the redesign of broken systems and services, removing access barriers and creating cohesive systems to improve equity.</strong></p>
           <p>I have the curiosity and passion for understanding and solving problems. My work examines systems and how people interact with them. My interests in cities, the outdoors, design, and the food system intersect in how humans experience cites.</p>
           <div className="about-sections">
             <section aria-labelledby="systems-thinking-heading">
